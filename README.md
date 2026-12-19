@@ -32,7 +32,7 @@ tests/
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 20.19+, 22.13+, or 24+
 - npm
 
 ### Install dependencies

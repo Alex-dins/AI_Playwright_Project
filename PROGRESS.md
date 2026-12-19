@@ -1,10 +1,10 @@
 # Current progress: done, in-progress, blocked
 
-_Last updated: 2026-11-02_
+_Last updated: 2026-12-19_
 
 ## Done
 
-- **Framework:** Playwright 1.61 + TS (ESM), dotenv, faker v10; chromium project; html + json reporters; traces on failure.
+- **Framework:** Playwright 1.66 + TS (ESM), dotenv, faker v10; chromium project; html + json reporters; traces on failure.
 - **Fixture chain:** `pages → api → helpers → setup.fixtures` (`authSetup`, `waitForResponse`, `generateUserData`, `registerNewUser`, `loginAccessToken`).
 - **POM:** `BasePage`, `AuthPage`, `MyAccountPage`, `MainPage`, `Components` + locator maps for auth, main, and components.
 - **Data:** `UserDomain` / `ApiUserRegister`, `apiUserData` mapper, `generateUserData(overrides)`, `pageUrls`, `VALIDATION_MESSAGES`.

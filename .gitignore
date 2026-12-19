@@ -11,3 +11,6 @@ node_modules/
 .playwright/
 .vscode/
 .claude/settings.local.json
+
+# macOS
+.DS_Store

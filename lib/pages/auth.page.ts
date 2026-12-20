@@ -1,4 +1,4 @@
-import { type Page } from "@playwright/test";
+import { type Page, type Locator } from "@playwright/test";
 import { BasePage } from "./base.page";
 import { UserDomain } from "../interfaces/user-register.interface";
 import { authPageLocators } from "../locators/auth-page.loc";
@@ -6,36 +6,57 @@ import { UserLogin } from "../types/types";
 
 export class AuthPage extends BasePage {
   // Inputs and Buttons
-  readonly firstNameInput = this.getByDataTest(authPageLocators.firstNameInput);
-  readonly lastNameInput = this.getByDataTest(authPageLocators.lastNameInput);
-  readonly dobInput = this.getByDataTest(authPageLocators.dobInput);
-  readonly houseNumberInput = this.getByDataTest(authPageLocators.houseNumberInput);
-  readonly streetInput = this.getByDataTest(authPageLocators.streetInput);
-  readonly postalCodeInput = this.getByDataTest(
-    authPageLocators.postalCodeInput,
-  );
-  readonly cityInput = this.getByDataTest(authPageLocators.cityInput);
-  readonly stateInput = this.getByDataTest(authPageLocators.stateInput);
-  readonly countrySelect = this.getByDataTest(authPageLocators.countrySelect);
-  readonly phoneInput = this.getByDataTest(authPageLocators.phoneInput);
-  readonly registerButton = this.getByDataTest(authPageLocators.registerButton);
-  readonly emailInput = this.getByDataTest(authPageLocators.emailInput);
-  readonly passwordInput = this.getByDataTest(authPageLocators.passwordInput);
-  readonly loginButton = this.getByRole("button", {
-    name: authPageLocators.loginButton,
-  });
-  readonly invalidEmailOrPasswordMessage = this.getByDataTest(
-    authPageLocators.invalidEmailOrPasswordMessage,
-  );
-  readonly emailIsRequiredMessage = this.getByDataTest(
-    authPageLocators.emailIsRequiredMessage,
-  );
-  readonly passwordIsRequiredMessage = this.getByDataTest(
-    authPageLocators.passwordIsRequiredMessage,
-  );
+  readonly firstNameInput: Locator;
+  readonly lastNameInput: Locator;
+  readonly dobInput: Locator;
+  readonly houseNumberInput: Locator;
+  readonly streetInput: Locator;
+  readonly postalCodeInput: Locator;
+  readonly cityInput: Locator;
+  readonly stateInput: Locator;
+  readonly countrySelect: Locator;
+  readonly phoneInput: Locator;
+  readonly registerButton: Locator;
+  readonly emailInput: Locator;
+  readonly passwordInput: Locator;
+  readonly loginButton: Locator;
+  // Messages
+  readonly invalidEmailOrPasswordMessage: Locator;
+  readonly emailIsRequiredMessage: Locator;
+  readonly passwordIsRequiredMessage: Locator;
 
-  constructor(public page: Page) {
+  constructor(page: Page) {
     super(page);
+    this.firstNameInput = page.getByTestId(authPageLocators.firstNameInput);
+    this.lastNameInput = page.getByTestId(authPageLocators.lastNameInput);
+    this.dobInput = page.getByTestId(authPageLocators.dobInput);
+    this.houseNumberInput = page.getByTestId(authPageLocators.houseNumberInput);
+    this.streetInput = page.getByTestId(authPageLocators.streetInput);
+    this.postalCodeInput = page.getByTestId(authPageLocators.postalCodeInput);
+    this.cityInput = page.getByTestId(authPageLocators.cityInput);
+    this.stateInput = page.getByTestId(authPageLocators.stateInput);
+    this.countrySelect = page.getByTestId(authPageLocators.countrySelect);
+    this.phoneInput = page.getByTestId(authPageLocators.phoneInput);
+    this.registerButton = page.getByTestId(authPageLocators.registerButton);
+    this.emailInput = page.getByTestId(authPageLocators.emailInput);
+    this.passwordInput = page.getByTestId(authPageLocators.passwordInput);
+    this.loginButton = page.getByRole("button", {
+      name: authPageLocators.loginButton,
+    });
+    this.invalidEmailOrPasswordMessage = page.getByTestId(
+      authPageLocators.invalidEmailOrPasswordMessage,
+    );
+    this.emailIsRequiredMessage = page.getByTestId(
+      authPageLocators.emailIsRequiredMessage,
+    );
+    this.passwordIsRequiredMessage = page.getByTestId(
+      authPageLocators.passwordIsRequiredMessage,
+    );
+  }
+
+  /** A validation or error message shown on the login/registration forms. */
+  validationMessage(text: string | RegExp): Locator {
+    return this.page.getByText(text);
   }
 
   async fillRegistrationForm(

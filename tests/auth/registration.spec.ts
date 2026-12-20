@@ -56,13 +56,13 @@ test.describe("Registration Test", () => {
     await authPage.fillEmail(userEmail);
 
     await expect(
-      authPage.getByText(VALIDATION_MESSAGES.REQUIRED.EMAIL),
+      authPage.validationMessage(VALIDATION_MESSAGES.REQUIRED.EMAIL),
     ).toBeHidden();
 
     await authPage.fillEmail("");
 
     for (const message of requiredErrors) {
-      await expect(authPage.getByText(message)).toBeVisible();
+      await expect(authPage.validationMessage(message)).toBeVisible();
     }
     await authPage.checkPageUrl(pageUrls.register);
     expect(registerCallCount).toBe(0);
@@ -79,7 +79,7 @@ test.describe("Registration Test", () => {
     await authPage.clickRegisterButton();
 
     await expect(
-      authPage.getByText(VALIDATION_MESSAGES.FORMAT.DOB),
+      authPage.validationMessage(VALIDATION_MESSAGES.FORMAT.DOB),
     ).toBeVisible();
     await authPage.checkPageUrl(pageUrls.register);
 
@@ -87,10 +87,10 @@ test.describe("Registration Test", () => {
     await authPage.clickRegisterButton();
 
     await expect(
-      authPage.getByText(VALIDATION_MESSAGES.FORMAT.DOB_MINIMUM_AGE),
+      authPage.validationMessage(VALIDATION_MESSAGES.FORMAT.DOB_MINIMUM_AGE),
     ).toBeVisible();
     await expect(
-      authPage.getByText(VALIDATION_MESSAGES.FORMAT.DOB),
+      authPage.validationMessage(VALIDATION_MESSAGES.FORMAT.DOB),
     ).toBeHidden();
     await authPage.checkPageUrl(pageUrls.register);
 
@@ -98,7 +98,7 @@ test.describe("Registration Test", () => {
     await authPage.clickRegisterButton();
 
     await expect(
-      authPage.getByText(VALIDATION_MESSAGES.FORMAT.DOB_MINIMUM_AGE),
+      authPage.validationMessage(VALIDATION_MESSAGES.FORMAT.DOB_MINIMUM_AGE),
     ).toBeHidden();
     await authPage.checkPageUrl(pageUrls.login);
   });
@@ -114,7 +114,7 @@ test.describe("Registration Test", () => {
     await authPage.clickRegisterButton();
 
     await expect(
-      authPage.getByText(VALIDATION_MESSAGES.REQUIRED.COUNTRY),
+      authPage.validationMessage(VALIDATION_MESSAGES.REQUIRED.COUNTRY),
     ).toBeVisible();
     await authPage.checkPageUrl(pageUrls.register);
 
@@ -122,7 +122,7 @@ test.describe("Registration Test", () => {
     await authPage.clickRegisterButton();
 
     await expect(
-      authPage.getByText(VALIDATION_MESSAGES.REQUIRED.COUNTRY),
+      authPage.validationMessage(VALIDATION_MESSAGES.REQUIRED.COUNTRY),
     ).toBeHidden();
   });
 
@@ -137,7 +137,7 @@ test.describe("Registration Test", () => {
 
     await authPage.checkPageUrl(pageUrls.register);
     await expect(
-      authPage.getByText(VALIDATION_MESSAGES.FORMAT.EMAIL),
+      authPage.validationMessage(VALIDATION_MESSAGES.FORMAT.EMAIL),
     ).toBeVisible();
     await expect(authPage.emailInput).toHaveValue("invalid-email");
   });
@@ -162,8 +162,8 @@ test.describe("Registration Test", () => {
       await authPage.checkPageUrl(pageUrls.register);
       await expect(
         authPage
-          .getByText(VALIDATION_MESSAGES.FORMAT.PASSWORD_SPECIAL_CHAR)
-          .or(authPage.getByText(VALIDATION_MESSAGES.LENGTH.PASSWORD_MIN)),
+          .validationMessage(VALIDATION_MESSAGES.FORMAT.PASSWORD_SPECIAL_CHAR)
+          .or(authPage.validationMessage(VALIDATION_MESSAGES.LENGTH.PASSWORD_MIN)),
       ).toBeVisible();
     }
   });
@@ -181,12 +181,12 @@ test.describe("Registration Test", () => {
 
     await authPage.checkPageUrl(pageUrls.register);
     await expect(
-      authPage.getByText(VALIDATION_MESSAGES.FORMAT.PHONE_NUMBERS_ONLY),
+      authPage.validationMessage(VALIDATION_MESSAGES.FORMAT.PHONE_NUMBERS_ONLY),
     ).toBeVisible();
 
     await authPage.phoneInput.fill("1234567890");
     await expect(
-      authPage.getByText(VALIDATION_MESSAGES.FORMAT.PHONE_NUMBERS_ONLY),
+      authPage.validationMessage(VALIDATION_MESSAGES.FORMAT.PHONE_NUMBERS_ONLY),
     ).toBeHidden();
 
     const successResponse = waitForResponse({
@@ -222,7 +222,7 @@ test.describe("Registration Test", () => {
 
     await authPage.checkPageUrl(pageUrls.register);
     await expect(
-      authPage.getByText(VALIDATION_MESSAGES.FORMAT.POSTCODE_LENGTH_EXCEEDED),
+      authPage.validationMessage(VALIDATION_MESSAGES.FORMAT.POSTCODE_LENGTH_EXCEEDED),
     ).toBeVisible();
 
     await authPage.postalCodeInput.fill("12345");
@@ -235,7 +235,7 @@ test.describe("Registration Test", () => {
     await authPage.clickRegisterButton();
     await successResponse;
     await expect(
-      authPage.getByText(VALIDATION_MESSAGES.FORMAT.POSTCODE_LENGTH_EXCEEDED),
+      authPage.validationMessage(VALIDATION_MESSAGES.FORMAT.POSTCODE_LENGTH_EXCEEDED),
     ).toBeHidden();
     await authPage.checkPageUrl(pageUrls.login);
   });
@@ -263,7 +263,7 @@ test.describe("Registration Test", () => {
 
     await authPage.checkPageUrl(pageUrls.register);
     await expect(
-      authPage.getByText(VALIDATION_MESSAGES.FORMAT.EMAIL_ALREADY_EXISTS),
+      authPage.validationMessage(VALIDATION_MESSAGES.FORMAT.EMAIL_ALREADY_EXISTS),
     ).toBeVisible();
     await expect(authPage.emailInput).toHaveValue(masterUser.email);
   });
@@ -303,7 +303,7 @@ test.describe("Registration Test", () => {
     await errorResponse;
     await authPage.checkPageUrl(pageUrls.register);
     await expect(
-      authPage.getByText(VALIDATION_MESSAGES.SERVER_ERROR),
+      authPage.validationMessage(VALIDATION_MESSAGES.SERVER_ERROR),
     ).toBeVisible();
     await expect(authPage.firstNameInput).toHaveValue(errorUser.firstName);
 

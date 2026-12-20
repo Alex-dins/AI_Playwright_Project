@@ -20,7 +20,7 @@ Each fixture file does `prev.extend<...>()` on the previous one — add new fixt
 
 | Path | Role |
 |------|------|
-| `lib/pages/` | POMs. `BasePage`: `goTo`, `getByDataTest`, `getByRole`, `getByText`, `checkPageUrl`. Locators are `readonly` class properties; methods are user intents (`login`, `fillRegistrationForm`, `search`). |
+| `lib/pages/` | POMs. `BasePage`: `page`, `goTo`, `checkPageUrl` (no locator wrappers). Locators are `readonly` class properties assigned in the constructor with `page.getByTestId` / `page.getByRole` (see Page object pattern); methods are user intents (`login`, `fillRegistrationForm`, `search`). |
 | `lib/locators/` | One `*.loc.ts` per page: a `LocatorMap` interface + const map of `data-test` ids/role names. No Playwright calls here. |
 | `lib/fixtures/` | Fixture chain above. Register every new page in `pages.ts`; wrap `api` for new API helpers in `api.ts`; compose flows in `helpers.ts`. |
 | `lib/interfaces/` | UI/domain shapes, camelCase (`UserDomain`). |
@@ -40,6 +40,24 @@ Each fixture file does `prev.extend<...>()` on the previous one — add new fixt
 | `mainPage` | `MainPage` | `main-page.loc.ts` | search input/submit/reset, product names |
 | `components` | `Components` | `components.loc.ts` | shared header nav (`nav-home`, `nav-menu`) |
 
+## Page object pattern
+
+Follows Playwright's [page object model](https://playwright.dev/docs/pom): declare locators as `readonly` fields, assign them in the constructor.
+
+```ts
+export class MainPage extends BasePage {
+  readonly searchInput: Locator;
+
+  constructor(page: Page) {
+    super(page);
+    this.searchInput = page.getByTestId(mainPageLocators.searchInput);
+  }
+}
+```
+
+- Don't initialize locators in field declarations (`readonly x = this.page.getBy…`). With `useDefineForClassFields` (on for `target` ES2022+), Playwright 1.66+ runs those before constructor parameter properties are set.
+- Text lookups get an intent-named method on the page (`authPage.validationMessage(text)`), not `getByText` in specs.
+
 ## Key flows
 
 - **Auth via API (preferred for setup):** `authSetup(creds)` → `loginAccessToken` (`POST users/login`) → token injected into `localStorage["auth-token"]` via `addInitScript`; call before `goTo`.
@@ -55,6 +73,6 @@ Each fixture file does `prev.extend<...>()` on the previous one — add new fixt
 ## Known gaps
 
 - No `*.setup.ts` file exists yet, so the `setup` project matches nothing.
-- `MyAccountPage` uses raw `page.locator('[data-test=…]')` instead of a loc file + `getByDataTest`.
+- `MyAccountPage` uses raw `page.locator('[data-test=…]')` instead of a loc file + `getByTestId`.
 - `apiUserData` mapper drops `houseNumber`.
 - npm scripts `test:cart|products|account` point to folders that don't exist yet.

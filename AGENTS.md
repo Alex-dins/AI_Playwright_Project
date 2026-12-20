@@ -12,8 +12,8 @@ Playwright 1.66 + TypeScript (ESM) E2E suite for the tool-shop web app (`BASE_UR
 
 ## Hard Constraints
 - Specs import `{ test, expect }` only from `lib/fixtures/setup.fixtures.ts`.
-- No selectors in specs: locator names go in `lib/locators/<page>.loc.ts`, locators are `readonly` properties on the page class, and new pages are registered in `lib/fixtures/pages.ts`.
-- Prefer `getByTestId` (`data-test`) and `getByRole`; no CSS/XPath selectors.
+- No selectors in specs: locator names go in `lib/locators/<page>.loc.ts`, locators are `readonly` properties on the page class, assigned in its constructor after `super(page)` (not in field initializers), and new pages are registered in `lib/fixtures/pages.ts`.
+- Use Playwright's own locator methods: prefer `page.getByTestId` (`data-test`) and `page.getByRole`; no CSS/XPath selectors. Don't add wrappers for them to `BasePage`.
 - Test data comes from `generateUserData(overrides)`; convert to API shape with `apiUserData`. UI types are camelCase (`lib/interfaces`), API types are snake_case (`lib/types`).
 - Set state up through the API (`authSetup`, `registerNewUser`); only drive login/registration through the UI when that flow is what's being tested.
 - New API helpers wrap the `api` fixture in `lib/fixtures/api.ts`; reusable flows go in `lib/fixtures/helpers.ts`.
